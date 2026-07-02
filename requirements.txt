@@ -1,0 +1,5 @@
+langchain-text-splitters
+scikit-learn
+numpy
+# For production semantic chunking (swap in semantic.py):
+# sentence-transformers

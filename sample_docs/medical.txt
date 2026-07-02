@@ -1,0 +1,33 @@
+# Diabetes Patient Care Guide
+
+## Introduction
+
+Diabetes is a chronic condition that affects how the body processes blood sugar. Type 2 diabetes is the most common form, accounting for over 90% of cases worldwide. It develops when the body becomes resistant to insulin or doesn't produce enough of it.
+
+## Diagnosis and Symptoms
+
+Common symptoms include increased thirst, frequent urination, fatigue, and blurred vision. Doctors typically diagnose diabetes using a fasting blood glucose test or an A1C test. An A1C level of 6.5% or higher on two separate tests indicates diabetes.
+
+Early detection is critical. Many patients live with undiagnosed prediabetes for years before symptoms become noticeable. Regular screening is recommended for adults over 45, or younger adults with risk factors like obesity or family history.
+
+## Treatment Options
+
+Metformin is usually the first medication prescribed for type 2 diabetes. It works by reducing glucose production in the liver and improving insulin sensitivity. Patients typically start with a low dose to minimize gastrointestinal side effects.
+
+For patients who don't respond well to metformin alone, doctors may add other medications such as sulfonylureas, SGLT2 inhibitors, or GLP-1 receptor agonists. In more advanced cases, insulin therapy may become necessary.
+
+## Lifestyle Management
+
+Diet and exercise remain foundational to diabetes management. Patients are encouraged to follow a balanced diet low in refined sugars and processed carbohydrates. Regular physical activity, at least 150 minutes per week, helps improve insulin sensitivity.
+
+Weight loss of even 5-10% of body weight can significantly improve blood sugar control in overweight patients. Working with a registered dietitian can help patients develop sustainable eating habits.
+
+## Billing and Insurance
+
+Most insurance plans cover diabetes screening and basic treatment, though coverage varies by provider. Patients should check whether their plan requires prior authorization for newer medications like GLP-1 agonists, as these are often expensive without coverage.
+
+Co-pays for diabetes supplies, including test strips and insulin, can add up quickly. Many pharmaceutical companies offer patient assistance programs for those who qualify based on income.
+
+## Follow-up Care
+
+Patients should return for follow-up appointments every 3 to 6 months to monitor their A1C levels and adjust treatment as needed. Annual eye exams and foot exams are also recommended to catch complications early, such as diabetic retinopathy or neuropathy.

@@ -1,0 +1,35 @@
+# SquadDrive API Changelog
+
+## v2.3.0 - 2024-11-01
+
+Added real-time trip tracking using WebSockets. Drivers now broadcast their GPS coordinates every 5 seconds. Passengers subscribed to a trip receive live updates without polling.
+
+Fixed a bug where cancelled trips were still appearing in the active trips dashboard. The root cause was a missing status filter in the /trips/active endpoint query.
+
+Updated the fare calculation engine to support surge pricing. Surge multipliers are now configurable per zone and stored in the database rather than hardcoded.
+
+## v2.2.1 - 2024-10-15
+
+Patched a security vulnerability in the JWT token refresh flow. Refresh tokens were not being invalidated on logout, allowing reuse after session end. All existing refresh tokens were rotated as part of this fix.
+
+Improved database query performance on the driver search endpoint. Added a PostGIS spatial index on the driver_locations table. Average response time dropped from 340ms to 28ms.
+
+## v2.2.0 - 2024-10-01
+
+Introduced driver ratings. After each completed trip, passengers can submit a rating from 1 to 5 stars with an optional comment. Driver average ratings are computed nightly and stored in the drivers table.
+
+Added an admin dashboard endpoint for exporting trip data as CSV. The endpoint supports filtering by date range, zone, and trip status. Large exports are handled asynchronously and delivered via a download link.
+
+## v2.1.0 - 2024-09-01
+
+Launched the referral system. Users can generate a unique referral code from their profile. When a new user signs up with that code, both the referrer and the new user receive a discount on their next trip.
+
+Refactored the notifications module to use a queue-based approach with Redis. Previously, SMS and push notifications were sent inline during request handling, causing occasional timeouts on slow networks.
+
+## v2.0.0 - 2024-08-01
+
+Complete rewrite of the authentication system. Migrated from session-based auth to OAuth2 with JWT. All existing users were migrated and prompted to re-authenticate on next login.
+
+Introduced multi-city support. The platform can now serve multiple cities from a single deployment. Each city has its own configuration for fare rules, surge zones, and supported payment methods.
+
+Deprecated the v1 API. All v1 endpoints will remain available until v2.1.0 and then be removed. Migration guides are available in the developer documentation.

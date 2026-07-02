@@ -1,0 +1,17 @@
+FastAPI is a modern web framework for building APIs with Python. It was created by Sebastian Ramirez and released in 2018. It is built on top of Starlette for the web parts and Pydantic for the data parts. FastAPI is one of the fastest Python frameworks available, comparable in performance to NodeJS and Go.
+
+One of the most powerful features of FastAPI is automatic data validation. When you define a route, you declare the types of your parameters using Python type hints. FastAPI reads those hints and automatically validates incoming request data. If a client sends the wrong type, FastAPI returns a clear error message without you writing a single line of validation code.
+
+FastAPI also generates interactive API documentation automatically. It produces a Swagger UI at the /docs endpoint and a ReDoc interface at /redoc. These are generated from the OpenAPI schema that FastAPI builds from your code. This means your documentation is always in sync with your actual implementation, which is a common pain point with manually written docs.
+
+Dependency injection is another core feature. You define a function that provides some resource, such as a database session or an authenticated user, and FastAPI calls it automatically before your route handler runs. This keeps your route functions clean and makes your code easy to test, because you can swap real dependencies for mock ones during testing.
+
+Authentication in FastAPI is typically handled using OAuth2 with JWT tokens. You define a login route that accepts a username and password, verifies them against your database, and returns a signed JWT token. Subsequent requests include that token in the Authorization header. FastAPI provides OAuth2PasswordBearer as a dependency you can reuse across all protected routes.
+
+Database integration usually involves SQLAlchemy for relational databases like PostgreSQL and MySQL. You define your models as Python classes that inherit from a Base class. Each class maps to a table, and each attribute maps to a column. SQLAlchemy handles the translation between Python objects and SQL queries. Alembic is commonly used alongside SQLAlchemy for managing database migrations when your schema changes over time.
+
+Asynchronous support is built into FastAPI from the ground up. You can define route handlers with async def instead of def, which allows FastAPI to handle many requests concurrently without blocking. This is especially useful when your handlers make network calls, such as querying a database or calling an external API. Under the hood, FastAPI uses Python's asyncio event loop to manage concurrency.
+
+Testing FastAPI applications is straightforward using the TestClient provided by Starlette. You import TestClient, wrap your FastAPI app in it, and make requests as if you were a real HTTP client. Combined with pytest, you can write comprehensive test suites that cover happy paths, validation errors, and authentication flows. Dependency overrides let you inject mock services so tests don't hit real databases or external APIs.
+
+Deployment of FastAPI applications typically uses Gunicorn as a process manager with Uvicorn workers. Gunicorn handles process management and restarts, while Uvicorn handles the actual ASGI server work. A typical production command looks like: gunicorn main:app -w 4 -k uvicorn.workers.UvicornWorker. Docker is commonly used to containerize FastAPI applications, and platforms like Render, Railway, or AWS ECS are popular deployment targets.
