@@ -1,8 +1,8 @@
 """
 STRATEGY 4: Markdown / Structure-Aware Chunking
 ================================================
-Ignores character count entirely. Uses the document's OWN structure —
-its headers — to define chunk boundaries.
+Ignores character count entirely. Uses the document's OWN structure -
+its headers - to define chunk boundaries.
 
 HOW IT WORKS:
   LangChain's MarkdownHeaderTextSplitter scans the text for lines that
@@ -19,12 +19,12 @@ HOW IT WORKS:
 
 WHY THIS IS POWERFUL:
   Chunks align perfectly with human-authored topics. The author already did
-  the work of deciding where ideas begin and end — the headers ARE the
+  the work of deciding where ideas begin and end - the headers ARE the
   semantic boundaries. We just use them.
 
 THE HARD LIMIT:
   This strategy is completely dependent on the document having markdown headers.
-  Run it on the fastapi_guide.txt (no headers) and you get ONE chunk — the
+  Run it on the fastapi_guide.txt (no headers) and you get ONE chunk - the
   entire document. That's useless for retrieval.
 
 USE WHEN:
@@ -69,6 +69,6 @@ def chunk(text: str) -> list[str]:
     # If no headers were found, the entire text is returned as one chunk.
     # We add a warning comment so the report engine can flag this.
     if len(chunks) == 1 and len(chunks[0]) == len(text.strip()):
-        chunks[0] = chunks[0] + "\n\n[NOTE: No markdown headers found — entire document is one chunk]"
+        chunks[0] = chunks[0] + "\n\n[NOTE: No markdown headers found - entire document is one chunk]"
 
     return chunks

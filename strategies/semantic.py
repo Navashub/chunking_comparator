@@ -3,21 +3,21 @@ STRATEGY 5: Semantic Chunking
 ==============================
 The most intelligent structure-free strategy. Instead of splitting on
 characters or headers, it EMBEDS each sentence and detects where the
-MEANING shifts — then cuts there.
+MEANING shifts - then cuts there.
 
 HOW IT WORKS:
-  Step 1 — Sentence splitting
+  Step 1 - Sentence splitting
     We break the document into individual sentences using regex.
     Each sentence is the smallest unit we'll consider.
 
-  Step 2 — Vectorization
+  Step 2 - Vectorization
     We convert each sentence into a vector (a list of numbers) that
     represents its meaning in a high-dimensional space.
 
     ** LOCAL VERSION (used here): TF-IDF **
     TF-IDF (Term Frequency-Inverse Document Frequency) measures how
     important a word is to a sentence relative to the whole document.
-    It produces a sparse vector — each dimension is a word in the vocabulary.
+    It produces a sparse vector - each dimension is a word in the vocabulary.
     Advantage: works offline, no model download needed.
     Limitation: doesn't understand synonyms or context.
 
@@ -29,14 +29,14 @@ HOW IT WORKS:
         vectors = model.encode(sentences)
 
     This model was trained on millions of sentences to place semantically
-    similar sentences near each other in vector space — even with completely
+    similar sentences near each other in vector space - even with completely
     different words. "He got sick" and "The patient fell ill" land close
     together. TF-IDF would see them as almost totally unrelated.
 
     Everything else in this file stays identical. The algorithm doesn't
     care what kind of vector it receives.
 
-  Step 3 — Cosine similarity between consecutive sentences
+  Step 3 - Cosine similarity between consecutive sentences
     For each pair (sentence[i], sentence[i+1]) we compute cosine similarity:
       - 1.0 = vectors point in the same direction = same topic
       - 0.0 = vectors are perpendicular = completely different topics
@@ -47,9 +47,9 @@ HOW IT WORKS:
 
     We use this instead of Euclidean distance because it measures ANGLE,
     not magnitude. Two sentences can be different lengths and still be
-    about the same topic — cosine handles that correctly.
+    about the same topic - cosine handles that correctly.
 
-  Step 4 — Find the cut threshold
+  Step 4 - Find the cut threshold
     We compute the bottom X percentile of all similarity scores.
     Any consecutive pair BELOW that threshold is a likely topic shift → cut.
 
@@ -57,7 +57,7 @@ HOW IT WORKS:
     Lower percentile → fewer, larger chunks (less aggressive cuts)
     Higher percentile → more, smaller chunks (more aggressive cuts)
 
-  Step 5 — Build chunks
+  Step 5 - Build chunks
     Walk through sentences. When we hit a cut point, close the current chunk
     and start a new one.
 
@@ -127,11 +127,11 @@ def chunk(
 
     # ── Step 1: Vectorize sentences ───────────────────────────────────────────
     #
-    # LOCAL (TF-IDF) — works offline, no download needed
+    # LOCAL (TF-IDF) - works offline, no download needed
     vectorizer = TfidfVectorizer()
     vectors    = vectorizer.fit_transform(sentences).toarray()
     #
-    # PRODUCTION SWAP — uncomment these two lines and comment the two above:
+    # PRODUCTION SWAP - uncomment these two lines and comment the two above:
     # from sentence_transformers import SentenceTransformer
     # vectors = SentenceTransformer("all-MiniLM-L6-v2").encode(sentences)
 
@@ -150,7 +150,7 @@ def chunk(
 
     for i, sim in enumerate(scores):
         if sim <= threshold:
-            # Topic shift detected — close current chunk, start new one
+            # Topic shift detected - close current chunk, start new one
             chunks.append(" ".join(current_chunk))
             current_chunk = [sentences[i + 1]]
         else:

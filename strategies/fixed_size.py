@@ -9,7 +9,7 @@ HOW IT WORKS:
   - No awareness of words, sentences, or meaning whatsoever
 
 ANALOGY:
-  Imagine cutting a newspaper with a ruler every 10cm — you'll cut through
+  Imagine cutting a newspaper with a ruler every 10cm - you'll cut through
   words, sentences, even mid-photo. That's what this does to text.
 
 WHEN IT BREAKS DOWN:
@@ -38,6 +38,6 @@ def chunk(text: str, chunk_size: int = 300) -> list[str]:
     chunks = []
     for i in range(0, len(text), chunk_size):
         chunk_text = text[i:i + chunk_size]
-        if chunk_text.strip():          # skip empty/whitespace-only chunks
+        if chunk_text.strip():  
             chunks.append(chunk_text)
     return chunks

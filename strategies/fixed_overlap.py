@@ -15,12 +15,12 @@ HOW IT WORKS:
 
 WHY THIS HELPS:
   Without overlap, an idea that falls exactly on a boundary is split across
-  two chunks — neither chunk contains the full thought. With overlap, that
+  two chunks - neither chunk contains the full thought. With overlap, that
   idea is more likely to appear COMPLETELY in at least one chunk.
 
 THE TRADEOFF:
   - More chunks than Strategy 1 (larger index, higher embedding cost)
-  - Still cuts mid-sentence — just less damaging than pure fixed-size
+  - Still cuts mid-sentence - just less damaging than pure fixed-size
   - This is a band-aid, not a real solution
 
 USE WHEN:
@@ -47,7 +47,7 @@ def chunk(text: str, chunk_size: int = 300, overlap: int = 50) -> list[str]:
 
     chunks = []
     start = 0
-    step  = chunk_size - overlap           # how far we move the cursor each time
+    step  = chunk_size - overlap           
 
     while start < len(text):
         end        = start + chunk_size

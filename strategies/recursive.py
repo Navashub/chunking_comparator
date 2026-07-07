@@ -8,11 +8,11 @@ HOW IT WORKS:
   LangChain's RecursiveCharacterTextSplitter receives a priority list of
   separators. It tries them in order:
 
-    1. "\\n\\n"   — paragraph breaks (blank lines between sections)
-    2. "\\n"      — single line breaks
-    3. ". "       — sentence endings
-    4. " "        — word boundaries
-    5. ""         — individual characters (last resort, never ideal)
+    1. "\\n\\n"   - paragraph breaks (blank lines between sections)
+    2. "\\n"      - single line breaks
+    3. ". "       - sentence endings
+    4. " "        - word boundaries
+    5. ""         - individual characters (last resort, never ideal)
 
   For each separator, it splits the text. If a resulting piece is still
   LARGER than chunk_size, it recurses into that piece using the NEXT
@@ -23,7 +23,7 @@ WHY THIS IS BETTER:
   resulting chunks are semantically more complete. They embed better.
 
 THE TRADEOFF:
-  - Still unaware of meaning — it doesn't know where topics shift
+  - Still unaware of meaning - it doesn't know where topics shift
   - Two completely unrelated topics can end up in the same chunk if
     they happen to fit within chunk_size characters
 
