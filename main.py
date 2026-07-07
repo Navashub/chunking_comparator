@@ -1,5 +1,5 @@
 """
-main.py — RAG Chunking Comparator CLI
+main.py - RAG Chunking Comparator CLI
 =======================================
 Entry point for the tool. Accepts a document path, runs all (or one)
 chunking strategies, prints a comparison report, and optionally scores them.
@@ -70,7 +70,7 @@ def run_on_document(
         List of eval result dicts (empty if show_eval=False)
     """
     if not os.path.exists(filepath):
-        print(f"❌ File not found: {filepath}")
+        print(f"File not found: {filepath}")
         sys.exit(1)
 
     with open(filepath, encoding="utf-8") as f:
@@ -126,7 +126,7 @@ def _print_similarity_scores(scores: list[float]) -> None:
     if not scores:
         return
     print("\n  ── Semantic Similarity Heatmap ─────────────────────────────")
-    print("  (shows topic shifts — lower bar = bigger jump in meaning)\n")
+    print("  (shows topic shifts - lower bar = bigger jump in meaning)\n")
     max_score = max(scores) if scores else 1.0
     for i, score in enumerate(scores):
         bar    = "█" * int(score * 30) + "░" * (30 - int(score * 30))
@@ -149,7 +149,7 @@ def run_on_all_docs(show_eval: bool = True) -> None:
     ]
 
     if not txt_files:
-        print(f"❌ No .txt files found in {SAMPLE_DOCS_DIR}/")
+        print(f" No .txt files found in {SAMPLE_DOCS_DIR}/")
         sys.exit(1)
 
     all_results = {}
@@ -165,7 +165,7 @@ def run_on_all_docs(show_eval: bool = True) -> None:
 
 def parse_args():
     parser = argparse.ArgumentParser(
-        description="RAG Chunking Comparator — compare chunking strategies on any document.",
+        description="RAG Chunking Comparator - compare chunking strategies on any document.",
         formatter_class=argparse.RawDescriptionHelpFormatter,
         epilog="""
 Examples:
@@ -216,7 +216,7 @@ def main():
         return
 
     if not args.filepath:
-        print("❌ Please provide a filepath, or use --eval-all to run on all sample docs.")
+        print(" Please provide a filepath, or use --eval-all to run on all sample docs.")
         print("   Example: python main.py sample_docs/medical.txt --eval")
         sys.exit(1)
 
