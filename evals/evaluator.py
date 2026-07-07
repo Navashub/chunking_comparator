@@ -1,5 +1,5 @@
 """
-evals/evaluator.py — Chunking Strategy Evaluator
+evals/evaluator.py - Chunking Strategy Evaluator
 ==================================================
 Answers the question: "Which strategy performs best on this document?"
 
@@ -26,7 +26,7 @@ EVALUATION METRICS EXPLAINED
    Uniform chunks are better for embedding models because they set
    consistent expectations for how much information fits per vector.
    Very uneven chunks (one 20-char chunk and one 2000-char chunk) make
-   retrieval unreliable — the 20-char chunk gets a weak embedding.
+   retrieval unreliable - the 20-char chunk gets a weak embedding.
    Formula: 1 - (std_dev / avg_size), clamped to 0.0–1.0
 
 3. COVERAGE SCORE (higher is better, 0.0–1.0)
@@ -59,16 +59,16 @@ EVALUATION METRICS EXPLAINED
 OVERALL SCORE
 =============
 Weighted average of the above:
-  Coherence         30%  — most important for retrieval quality
-  Boundary quality  25%  — second most important
-  Granularity fit   20%  — affects embedding strength
-  Consistency       15%  — affects retrieval reliability
-  Coverage          10%  — usually 1.0 unless something went wrong
+  Coherence         30%  - most important for retrieval quality
+  Boundary quality  25%  - second most important
+  Granularity fit   20%  - affects embedding strength
+  Consistency       15%  - affects retrieval reliability
+  Coverage          10%  - usually 1.0 unless something went wrong
 
 VERDICT
 =======
 The strategy with the highest overall score wins FOR THAT DOCUMENT.
-Run this on all three sample docs and you'll see different winners —
+Run this on all three sample docs and you'll see different winners -
 that's the whole point. There is no universally best chunking strategy.
 """
 
@@ -160,7 +160,7 @@ def boundary_quality_score(
     """
     name = strategy_name.lower()
 
-    # Fixed-size: known to break sentences and topics — low base score
+    # Fixed-size: known to break sentences and topics - low base score
     if name == "fixed_size":
         sizes  = [len(c) for c in chunks]
         # Small bonus if at least chunks are consistent
@@ -306,7 +306,7 @@ def print_eval_report(results: list[dict], doc_name: str) -> None:
           f"| Coverage {WEIGHTS['coverage']*100:.0f}%")
 
     print("\n" + "─" * 65)
-    print(f"  🏆 WINNER for '{doc_name}': "
+    print(f"   WINNER for '{doc_name}': "
           f"{winner['strategy'].replace('_', ' ').upper()}")
     print(f"     Score: {winner['overall']:.3f}  |  "
           f"{winner['num_chunks']} chunks  |  "
@@ -329,7 +329,7 @@ def print_cross_doc_summary(all_results: dict) -> None:
         all_results: { doc_name: [list of result dicts] }
     """
     print("\n\n" + "╔" + "═" * 63 + "╗")
-    print("║  CROSS-DOCUMENT SUMMARY — Does it depend on the doc?     ║")
+    print("║  CROSS-DOCUMENT SUMMARY - Does it depend on the doc?     ║")
     print("╚" + "═" * 63 + "╝\n")
 
     winners = {}
@@ -338,7 +338,7 @@ def print_cross_doc_summary(all_results: dict) -> None:
         winners[doc_name] = best
 
     for doc_name, best in winners.items():
-        print(f"  📄 {doc_name}")
+        print(f"   {doc_name}")
         print(f"     Best strategy : {best['strategy'].replace('_', ' ').upper()}")
         print(f"     Score         : {best['overall']:.3f}")
         print()
@@ -349,7 +349,7 @@ def print_cross_doc_summary(all_results: dict) -> None:
         print(f"  Interesting: one strategy dominated ALL documents.")
         print(f"  That can happen when docs have similar structure.")
     else:
-        print(f"  ✅ CONFIRMED: Different documents have different best strategies.")
+        print(f"   CONFIRMED: Different documents have different best strategies.")
         print(f"  This is exactly why RAG engineers evaluate before committing to one approach.")
 
     print()
