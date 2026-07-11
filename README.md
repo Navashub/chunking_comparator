@@ -1,8 +1,8 @@
 # chunking-comparator
 
-A CLI tool that runs five RAG chunking strategies on any `.txt` document and compares them with evaluation scores.
+A CLI tool that runs five RAG chunking strategies on any `.txt, .pdf, .md` document and compares them with evaluation scores.
 
-Built as part of the **RAG-PROJECTS** portfolio at [Navashub](https://github.com/Navashub).
+Built as part of the **RAG-PROJECTS** portfolio at [Navashub](https://github.com/Navashub) in collaboration with [Shaquille](https://github.com/ShaqMK).
 
 ---
 
