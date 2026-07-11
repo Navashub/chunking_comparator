@@ -99,7 +99,7 @@ All existing endpoints must still return correct results after your change.
 - Title: same as your issue title
 - Description: what you changed and why
 - Link the issue: `Closes #issue_number`
-- Keep PRs focused — one issue per PR
+- Keep PRs focused - one issue per PR
 
 ---
 
@@ -119,7 +119,7 @@ def _parse_xyz(file_bytes: bytes) -> ParsedDocument:
 ```
 
 Then add `.xyz` to `SUPPORTED_EXTENSIONS` and add an `elif` branch in the
-`parse()` function. That is it — the API picks it up automatically.
+`parse()` function. That is it - the API picks it up automatically.
 
 ---
 
@@ -137,9 +137,9 @@ Then add `.xyz` to `SUPPORTED_EXTENSIONS` and add an `elif` branch in the
 
 | Version | Focus |
 |---------|-------|
-| v0.5.0 | ✅ CLI tool — 5 strategies, eval engine |
-| v1.0.0 | ✅ smart_chunk() + FastAPI wrapper |
-| v1.1.0 | ✅ File type support — pdf, docx, md |
+| v0.5.0 | CLI tool - 5 strategies, eval engine |
+| v1.0.0 | smart_chunk() + FastAPI wrapper |
+| v1.1.0 | File type support - pdf, docx, md |
 | v1.2.0 | Code generation endpoint |
 | v1.3.0 | Query testing endpoint |
 | v1.4.0 | Downloadable PDF quality report |
