@@ -9,7 +9,7 @@ A tool that accepts any document, recommends the right RAG chunking strategy,
 and generates production-ready code. The roadmap runs from a CLI tool today
 to a full SaaS product.
 
-See the [open issues](https://github.com/Navashub/chunking-comparator/issues)
+See the [open issues](https://github.com/Navashub/chunking_comparator/issues)
 for a full list of what needs to be built. Each issue is tied to a milestone
 so you can see where it fits in the bigger picture.
 
