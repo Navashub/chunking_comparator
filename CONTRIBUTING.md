@@ -47,7 +47,7 @@ chunking-comparator/
 
 ### 1. Pick an issue
 
-Browse the [issues](https://github.com/Navashub/chunking-comparator/issues).
+Browse the [issues](https://github.com/Navashub/chunking_comparator/issues).
 Issues labelled **good first issue** are a good starting point if you are new
 to the project.
 
